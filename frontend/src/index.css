@@ -1,0 +1,639 @@
+/* Root LTR Enforcement - Highest Priority */
+html, body {
+  direction: ltr !important;
+  unicode-bidi: embed !important;
+}
+
+* {
+  direction: ltr !important;
+  unicode-bidi: embed !important;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom line-clamp utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Custom animations */
+@keyframes slide-in-from-top-2 {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: slide-in-from-top-2 0.2s ease-out;
+}
+
+/* New Home page animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-in-out;
+}
+
+.animate-slide-in-up {
+  animation: slideInUp 1s ease-in-out;
+}
+
+.animate-slide-in-up-delay-1 {
+  animation: slideInUp 1s ease-in-out 0.3s;
+  animation-fill-mode: both;
+}
+
+.animate-slide-in-up-delay-2 {
+  animation: slideInUp 1s ease-in-out 0.6s;
+  animation-fill-mode: both;
+}
+
+.nav-scrolled {
+  background-color: #111714;
+  border-bottom: 1px solid #29382f;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom focus styles */
+.focus-ring {
+  @apply focus:outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-500;
+}
+
+/* Custom button styles */
+.btn-gradient {
+  @apply bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700;
+}
+
+/* Custom card styles */
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-2;
+}
+
+/* Custom input styles */
+.input-modern {
+  @apply w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all duration-200;
+}
+
+/* Custom gradient text */
+.gradient-text {
+  @apply bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent;
+}
+
+/* Custom backdrop blur */
+.backdrop-blur-xl {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;700;800&family=Noto+Sans:wght@400;500;700;900&display=swap');
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  body {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  * {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Ensure all text elements are LTR */
+  p, div, span, h1, h2, h3, h4, h5, h6, 
+  strong, em, u, s, code, pre, blockquote, 
+  li, a, input, textarea, button, label,
+  article, section, header, footer, nav,
+  aside, main, form, fieldset, legend,
+  table, caption, th, td, tr, thead, tbody,
+  ul, ol, dl, dt, dd, figure, figcaption,
+  time, mark, small, sub, sup, cite, q,
+  abbr, acronym, address, del, ins, kbd,
+  samp, var, output, progress, meter,
+  details, summary, menu, menuitem {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Override any RTL classes and attributes */
+  [dir="rtl"], .rtl, [class*="rtl"], [class*="RTL"],
+  [style*="direction: rtl"], [style*="direction:rtl"],
+  [style*="text-align: right"], [style*="text-align:right"],
+  [style*="writing-mode: vertical"], [style*="writing-mode:vertical"],
+  [class*="text-right"], [class*="text-center"],
+  [class*="justify-end"], [class*="justify-center"],
+  [class*="items-end"], [class*="items-center"],
+  [self*="self-end"], [class*="self-center"],
+  [class*="float-right"], [class*="float-left"],
+  [class*="clear-right"], [class*="clear-left"],
+  [class*="border-r"], [class*="border-l"],
+  [class*="pr-"], [class*="pl-"],
+  [class*="mr-"], [class*="ml-"],
+  [class*="right-"], [class*="left-"] {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Force LTR on all pseudo-elements */
+  *::before, *::after, *::first-line, *::first-letter,
+  *::selection, *::-moz-selection, *::placeholder {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Override Tailwind classes that might cause RTL */
+  .text-right, .text-center, [class*="text-right"], [class*="text-center"] {
+    text-align: left !important;
+  }
+  
+  /* Force LTR on all form elements */
+  input, textarea, select, option, optgroup, button, label,
+  fieldset, legend, datalist, keygen, output, progress, meter {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Force LTR on prose content (blog posts) */
+  .prose, .prose *, .prose p, .prose h1, .prose h2, .prose h3, 
+  .prose h4, .prose h5, .prose h6, .prose strong, .prose em,
+  .prose u, .prose s, .prose code, .prose pre, .prose blockquote,
+  .prose li, .prose a, .prose span, .prose div {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Override any prose-specific RTL */
+  .prose [dir="rtl"], .prose .rtl, .prose [class*="rtl"],
+  .prose [style*="direction: rtl"], .prose [style*="text-align: right"] {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Override Tailwind Typography Plugin RTL styles */
+  .prose [class*="text-right"], .prose [class*="text-center"],
+  .prose [class*="justify-end"], .prose [class*="justify-center"],
+  .prose [class*="items-end"], .prose [class*="items-center"] {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Force LTR on all content boxes and containers */
+  [class*="content"], [class*="Content"], [class*="box"], [class*="Box"],
+  [class*="container"], [class*="Container"], [class*="wrapper"], [class*="Wrapper"],
+  [class*="editor"], [class*="Editor"], [class*="text"], [class*="Text"],
+  [class*="blog"], [class*="Blog"], [class*="post"], [class*="Post"],
+  [class*="article"], [class*="Article"], [class*="section"], [class*="Section"] {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Additional specific content box selectors */
+  .content-box, .ContentBox, .contentBox,
+  .text-content, .TextContent, .textContent,
+  .blog-content, .BlogContent, .blogContent,
+  .post-content, .PostContent, .postContent,
+  .article-content, .ArticleContent, .articleContent,
+  .editor-content, .EditorContent, .editorContent,
+  .prose-content, .ProseContent, .proseContent {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Force LTR on all content within these containers */
+  [class*="content"] *, [class*="Content"] *, [class*="box"] *, [class*="Box"] *,
+  [class*="container"] *, [class*="Container"] *, [class*="wrapper"] *, [class*="Wrapper"] *,
+  [class*="editor"] *, [class*="Editor"] *, [class*="text"] *, [class*="Text"] *,
+  [class*="blog"] *, [class*="Blog"] *, [class*="post"] *, [class*="Post"] *,
+  [class*="article"] *, [class*="Article"] *, [class*="section"] *, [class*="Section"] * {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Override any potential RTL from external sources */
+  [data-*="rtl"], [data-*="RTL"], [aria-*="rtl"], [aria-*="RTL"] {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Force LTR on all dynamic content */
+  [contenteditable="true"], [contenteditable="true"] *,
+  [data-content], [data-content] *,
+  [data-text], [data-text] * {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Override any Tailwind CSS classes that might cause RTL */
+  .text-right, .text-center, .justify-end, .justify-center,
+  .items-end, .items-center, .self-end, .self-center,
+  .float-right, .float-left, .clear-right, .clear-left,
+  .border-r, .border-l, .pr-1, .pr-2, .pr-3, .pr-4, .pr-5, .pr-6, .pr-8, .pr-10, .pr-12, .pr-16, .pr-20, .pr-24, .pr-32, .pr-40, .pr-48, .pr-56, .pr-64,
+  .pl-1, .pl-2, .pl-3, .pl-4, .pl-5, .pl-6, .pl-8, .pl-10, .pl-12, .pl-16, .pl-20, .pl-24, .pl-32, .pl-40, .pl-48, .pl-56, .pl-64,
+  .mr-1, .mr-2, .mr-3, .mr-4, .mr-5, .mr-6, .mr-8, .mr-10, .mr-12, .mr-16, .mr-20, .mr-24, .mr-32, .mr-40, .mr-48, .mr-56, .mr-64,
+  .ml-1, .ml-2, .ml-3, .ml-4, .ml-5, .ml-6, .ml-8, .ml-10, .ml-12, .ml-16, .ml-20, .ml-24, .ml-32, .ml-40, .ml-48, .ml-56, .ml-64,
+  .right-0, .right-1, .right-2, .right-3, .right-4, .right-5, .right-6, .right-8, .right-10, .right-12, .right-16, .right-20, .right-24, .right-32, .right-40, .right-48, .right-56, .right-64,
+  .left-0, .left-1, .left-2, .left-3, .left-4, .left-5, .left-6, .left-8, .left-10, .left-12, .left-16, .left-20, .left-24, .left-32, .left-40, .left-48, .left-56, .left-64 {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-black text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors duration-200;
+  }
+  
+  .btn-secondary {
+    @apply bg-white text-black border border-gray-300 px-6 py-3 rounded-lg font-medium hover:bg-gray-50 transition-colors duration-200;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all duration-200;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow duration-200;
+  }
+  
+  /* LTR Direction Utility Classes */
+  .ltr-text {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+  }
+  
+  .ltr-container {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+  }
+  
+  .ltr-override {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+  }
+  
+  /* Override any RTL classes */
+  [dir="rtl"], .rtl, [class*="rtl"], [class*="RTL"] {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+  }
+  
+  /* Force LTR on all content boxes */
+  .content-box, .contentBox, .ContentBox,
+  .text-box, .textBox, .TextBox,
+  .blog-content, .blogContent, .BlogContent,
+  .post-content, .postContent, .PostContent,
+  .article-content, .articleContent, .ArticleContent {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Override Tailwind Typography Plugin completely */
+  .prose {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  .prose * {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Override any prose-specific alignment classes */
+  .prose .text-right, .prose .text-center, .prose .text-left,
+  .prose [class*="text-right"], .prose [class*="text-center"], .prose [class*="text-left"] {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Force LTR on all form inputs and textareas */
+  input[type="text"], input[type="email"], input[type="password"], input[type="search"],
+  input[type="url"], input[type="tel"], input[type="number"], input[type="date"],
+  textarea, select, [contenteditable="true"] {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Force LTR on any content that might be from external libraries */
+  [class*="rtl"], [class*="RTL"], [id*="rtl"], [id*="RTL"],
+  [data-*="rtl"], [data-*="RTL"], [aria-*="rtl"], [aria-*="RTL"] {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Force LTR on any content that might be dynamically inserted */
+  [data-dangerously-set-inner-html], [data-html-content], [data-content-html] {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Force LTR on any content that might be from external sources */
+  [data-external-content], [data-api-content], [data-dynamic-content] {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Override any potential RTL from user-generated content */
+  [data-user-content], [data-user-generated], [data-user-input] {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Force LTR on any content that might be dynamically added with prose class */
+  .prose, .prose * {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+  
+  /* Override any prose-specific RTL that might be added dynamically */
+  .prose [dir="rtl"], .prose .rtl, .prose [class*="rtl"],
+  .prose [style*="direction: rtl"], .prose [style*="text-align: right"] {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: embed !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    text-combine-upright: none !important;
+  }
+}
+
+@layer utilities {
+  /* Animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes bounce {
+    0%, 20%, 53%, 80%, 100% {
+      transform: translate3d(0,0,0);
+    }
+    40%, 43% {
+      transform: translate3d(0, -30px, 0);
+    }
+    70% {
+      transform: translate3d(0, -15px, 0);
+    }
+    90% {
+      transform: translate3d(0, -4px, 0);
+    }
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+  }
+  
+  .animate-slide-in {
+    animation: slideIn 0.6s ease-out;
+  }
+  
+  .animate-bounce {
+    animation: bounce 1s ease-in-out;
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+/* Contenteditable placeholder */
+[contenteditable]:empty:before {
+  content: attr(data-placeholder);
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+[contenteditable]:focus:empty:before {
+  content: attr(data-placeholder);
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+/* Rich text editor styles */
+[contenteditable] {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+[contenteditable] p {
+  margin: 0 0 1em 0;
+}
+
+[contenteditable] h1, [contenteditable] h2, [contenteditable] h3, [contenteditable] h4, [contenteditable] h5, [contenteditable] h6 {
+  margin: 1em 0 0.5em 0;
+  font-weight: bold;
+}
+
+[contenteditable] ul, [contenteditable] ol {
+  margin: 0 0 1em 0;
+  padding-left: 2em;
+}
+
+[contenteditable] blockquote {
+  margin: 1em 0;
+  padding-left: 1em;
+  border-left: 4px solid #e5e7eb;
+  color: #6b7280;
+}
+
+[contenteditable] code {
+  background-color: #f3f4f6;
+  padding: 0.2em 0.4em;
+  border-radius: 0.25em;
+  font-family: 'Courier New', monospace;
+}
+
+[contenteditable] pre {
+  background-color: #f3f4f6;
+  padding: 1em;
+  border-radius: 0.5em;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+[contenteditable] img {
+  max-width: 100%;
+  height: auto;
+  margin: 1em 0;
+}
+
+[contenteditable] a {
+  color: #3b82f6;
+  text-decoration: underline;
+}
+
+[contenteditable] a:hover {
+  color: #2563eb;
+}

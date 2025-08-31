@@ -1,0 +1,84 @@
+/* Home Component Styles */
+.button {
+  width: 110px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  background-color: rgb(161, 255, 20);
+  border-radius: 30px;
+  color: rgb(19, 19, 19);
+  font-weight: 600;
+  border: none;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.116);
+  padding-left: 8px;
+  text-decoration: none;
+}
+
+.button-large {
+  width: 180px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: rgb(161, 255, 20);
+  border-radius: 35px;
+  color: rgb(19, 19, 19);
+  font-weight: 700;
+  font-size: 18px;
+  border: none;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.15);
+  padding: 0 20px;
+  text-decoration: none;
+}
+
+.svgIcon {
+  height: 25px;
+  transition: transform 0.3s ease;
+}
+
+.button-large .svgIcon {
+  height: 32px;
+  transition: transform 0.3s ease;
+}
+
+.button:hover, .button-large:hover {
+  background-color: rgb(192, 255, 20);
+}
+
+.button:active, .button-large:active {
+  transform: scale(0.97);
+}
+
+.button:hover .svgIcon, .button-large:hover .svgIcon {
+  transform: rotate(250deg);
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f3f4f6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .button-large {
+    width: 160px;
+    height: 48px;
+    font-size: 16px;
+  }
+  
+  .card {
+    padding: 1.5rem;
+  }
+}
